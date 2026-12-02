@@ -11,6 +11,7 @@ from pathlib import Path
 from build_release import (
     INTERNAL_SKILLS, PACKAGE_ROOT, PUBLIC_SKILLS, SKILLS_ROOT,
     validate_skill, public_runtime_bytes, iter_runtime_files,
+    render_org_profile_readme,
 )
 
 
@@ -90,11 +91,27 @@ def sync(target: Path) -> None:
     print(f"Synced {len(public_names)} public ChengziCV components to {target}")
 
 
+def sync_org_profile(org_repo: Path) -> None:
+    org_repo = org_repo.expanduser().resolve()
+    if not (org_repo / ".git").exists():
+        raise ValueError(f"org profile target is not a Git clone: {org_repo}")
+    profile_readme = org_repo / "profile" / "README.md"
+    profile_readme.parent.mkdir(parents=True, exist_ok=True)
+    profile_readme.write_text(render_org_profile_readme(), encoding="utf-8")
+    print(f"Synced organization profile README to {profile_readme}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("target", help="clean clone of chengzicv/chengzicv-career-skills")
+    parser.add_argument(
+        "--org-profile",
+        help="optional clean clone of chengzicv/.github to sync profile/README.md",
+    )
     args = parser.parse_args()
     sync(Path(args.target))
+    if args.org_profile:
+        sync_org_profile(Path(args.org_profile))
     return 0
 
 

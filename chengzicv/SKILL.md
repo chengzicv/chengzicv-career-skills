@@ -2,6 +2,12 @@
 name: chengzicv
 description: ChengziCV 求职套件总入口。用户不知道该先从零建档、做职业规划、整理简历与作品集、准备招聘平台沟通、完成面试前公司调研与冲刺、把经历写成口语台词、参加模拟或复盘面试，或想先看岗位案例时使用。根据现有材料、最近期限和当前卡点选择一个 ChengziCV 子 Skill，并在同一对话里直接开始；不替代各子 Skill 的具体方法。
 disable-model-invocation: true
+slug: chengzicv-career-skills
+version: 1.10.0
+displayName: "ChengziCV 全链路求职 Skills"
+summary: "橙子简历完整求职套件：建档、职业规划、简历优化、招聘平台沟通、面试准备与复盘"
+license: MIT
+homepage: https://github.com/chengzicv/chengzicv-career-skills
 ---
 
 # ChengziCV Job Search Guide
@@ -17,6 +23,8 @@ disable-model-invocation: true
 - 用户已经给出明确任务或材料：公共介绍后立即完成路由，读取目标子 Skill 并在同一回复开始工作，不要求用户重新调用。
 - 用户只说“帮我找工作”或“我不知道从哪开始”：公共介绍后只索取当前背景或手头任意材料、最着急的问题和最近不可错过的日期；不要求填写完整档案。
 - 当前对话后续不重复公共介绍。
+
+用户要求安装、连接或检查橙子简历 MCP 时，直接读取并执行 `../chengzicv-mcp/SKILL.md`，无需先建立求职档案。
 
 ## 版本检查
 

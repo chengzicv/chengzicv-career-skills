@@ -1,4 +1,4 @@
 interface:
   display_name: "ChengziCV Resume Mentor Latest"
-  short_description: "默认用口语化直述体写两版简历，个人优势块按层叠事实式（背景/能力/产出/荣誉）落地，配套面试防穿帮小抄"
+  short_description: "用岗位能力关键词做项目小标题、同条正文举证，按口语化直述体交付两版简历与面试防穿帮小抄"
   default_prompt: "使用 $chengzicv-resume 优化我的简历，默认用口语化直述体交付冲高版、求真版和面试防穿帮小抄 3 份纯 Markdown。"

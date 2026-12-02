@@ -47,6 +47,7 @@ RUNTIME_ENTRIES = (
 PUBLIC_SKILLS = (
     ("01-必装入口", "chengzicv"),
     ("01-必装入口", "chengzicv-update"),
+    ("01-必装入口", "chengzicv-mcp"),
     ("02-求职建档", "chengzicv-profile"),
     ("03-职业方向", "chengzicv-career"),
     ("04-简历与投递", "chengzicv-resume"),
@@ -62,7 +63,10 @@ SOURCE_SKILLS = {
     "chengzicv-resume": "chengzicv-resume-latest",
     "chengzicv-case-factory": "chengzicv-case-factory-latest",
 }
-INTERNAL_SKILLS = ("chengzicv-light-business-intake",)
+INTERNAL_SKILLS = (
+    "chengzicv-light-business-intake",
+    "chengzicv-role-teardown",
+)
 README_CAPABILITY_HEADING = "Skills 里具体有什么东西？"
 README_START_HEADING = "安装后怎么开始？"
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
@@ -119,6 +123,15 @@ def public_runtime_bytes(path: Path) -> bytes:
     if path.suffix.lower() not in {".md", ".yaml", ".yml", ".json", ".py", ".txt", ".toml"}:
         return data
     text = data.decode("utf-8")
+    # A locally installed SkillHub entry stores its instructions in WORKFLOW.md.
+    # Restore sibling paths before exporting it as a standalone GitHub Skill.
+    if path.name == "SKILL.md" and path.parent.name == "chengzicv" and "[执行流程](WORKFLOW.md)" in text:
+        workflow = (path.parent / "WORKFLOW.md").read_text(encoding="utf-8")
+        front, _ = text.split("\n---\n", 1)
+        text = front + "\n---\n" + workflow.replace(
+            "skills/chengzicv/scripts/check-update.sh", "scripts/check-update.sh"
+        ).replace("skills/chengzicv-", "../chengzicv-")
+    text = re.sub(r"<!-- jc-skill-installer:route:start -->.*?<!-- jc-skill-installer:route:end -->\n?", "", text, flags=re.DOTALL)
     for public_name, source_name in SOURCE_SKILLS.items():
         text = text.replace(source_name, public_name)
     # Local machine paths must never ship: the managed routing block carries the
@@ -238,6 +251,25 @@ def github_absolute_links(text: str) -> str:
     return re.sub(r"\[([^\]]*)\]\(([^)]+)\)", replace, text)
 
 
+def render_org_profile_readme() -> str:
+    """从仓库唯一 README 生成 chengzicv/.github/profile/README.md，保持多端展示一致。"""
+    readme = (PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
+    readme_logo_path(readme)
+    capabilities = readme_section(readme, README_CAPABILITY_HEADING)
+    actual_skills = re.findall(r"^- `/([a-z0-9-]+)`", capabilities, re.MULTILINE)
+    expected_skills = {name for _, name in PUBLIC_SKILLS}
+    if len(actual_skills) != len(expected_skills) or set(actual_skills) != expected_skills:
+        raise ValueError("README capability table does not match the public Skill list")
+
+    raw_base = "https://raw.githubusercontent.com/chengzicv/chengzicv-career-skills/main"
+    text = re.sub(
+        r'((?:src|srcset)=")(assets/[^"]+)(")',
+        lambda m: f"{m.group(1)}{raw_base}/{m.group(2)}{m.group(3)}",
+        readme,
+    )
+    return github_absolute_links(text)
+
+
 def render_skillhub_overview(version: str) -> str:
     """把 README 正文整份搬到 SkillHub，只做平台必需的适配。
 
@@ -251,10 +283,9 @@ def render_skillhub_overview(version: str) -> str:
     readme_logo_path(readme)
     logo_url = f"https://raw.githubusercontent.com/chengzicv/chengzicv-career-skills/v{version}/{quote(SKILLHUB_LOGO)}"
 
-    # 这两处校验与文案搬运无关，但必须继续生效：能力表要列全 12 个公开入口，引导语章节不能丢。
+    # 这两处校验与文案搬运无关，但必须继续生效：能力表要列全所有公开入口，引导语章节不能丢。
     capabilities = readme_section(readme, README_CAPABILITY_HEADING)
-    table = "\n".join(line for line in capabilities.splitlines() if line.startswith("|"))
-    actual_skills = re.findall(r"^\|\s*`/([a-z0-9-]+)`\s*\|", table, re.MULTILINE)
+    actual_skills = re.findall(r"^- `/([a-z0-9-]+)`", capabilities, re.MULTILINE)
     expected_skills = {name for _, name in PUBLIC_SKILLS}
     if len(actual_skills) != len(expected_skills) or set(actual_skills) != expected_skills:
         raise ValueError("README capability table does not match the public Skill list")

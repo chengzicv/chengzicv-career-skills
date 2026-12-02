@@ -1,0 +1,4 @@
+interface:
+  display_name: "连接橙子简历 MCP"
+  short_description: "为当前 AI 客户端安装、连接和检查官网简历助手"
+  default_prompt: "使用 $chengzicv-mcp，帮我连接橙子简历并检查账号授权。"

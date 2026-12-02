@@ -45,12 +45,28 @@ class SourceExportTests(unittest.TestCase):
             self.assertEqual([path.name for path in workspace.iterdir()], ["README.md"])
             self.assertFalse((target / "chengzicv-resume-latest").exists())
             self.assertFalse((target / "chengzicv-light-business-intake").exists())
+            self.assertFalse((target / "chengzicv-role-teardown").exists())
+
+    def test_org_profile_readme_tracks_single_readme_and_rewrites_relative_urls(self):
+        org_readme = build.render_org_profile_readme()
+        names = re.findall(r"^- `/([a-z0-9-]+)`", org_readme, re.MULTILINE)
+        self.assertCountEqual(names, [name for _, name in build.PUBLIC_SKILLS])
+        self.assertIn(
+            "https://raw.githubusercontent.com/chengzicv/chengzicv-career-skills/main/assets/chengzicv-logo-light.webp",
+            org_readme,
+        )
+        self.assertIn(
+            "https://github.com/chengzicv/chengzicv-career-skills/blob/main/CHANGELOG.md",
+            org_readme,
+        )
+        self.assertNotIn("chengzicv-role-teardown", org_readme)
+        self.assertNotIn("chengzicv-light-business-intake", org_readme)
 
 
 class OverviewTests(unittest.TestCase):
     def test_overview_has_all_public_skills_and_compatible_versioned_logo(self):
         overview = build.render_skillhub_overview("1.2.2")
-        names = re.findall(r"^\|\s*`/([a-z0-9-]+)`\s*\|", overview, re.MULTILINE)
+        names = re.findall(r"^- `/([a-z0-9-]+)`", overview, re.MULTILINE)
         self.assertCountEqual(names, [name for _, name in build.PUBLIC_SKILLS])
         self.assertIn("/v1.2.2/assets/chengzicv-logo-skillhub.svg", overview)
         self.assertNotRegex(overview, r"<(?:div|picture|img|source)\b|```mermaid")
@@ -107,7 +123,7 @@ class OverviewTests(unittest.TestCase):
                         build.render_skillhub_overview("1.2.2")
 
     def test_full_workflow_and_discovery_metadata_are_preserved(self):
-        source = (build.SKILLS_ROOT / "chengzicv/SKILL.md").read_text(encoding="utf-8")
+        source = build.public_runtime_bytes(build.SKILLS_ROOT / "chengzicv/SKILL.md").decode("utf-8")
         match = re.match(r"\A---\n(.*?)\n---\n", source, re.DOTALL)
         expected = source[match.end():]
         for public_name, source_name in build.SOURCE_SKILLS.items():
