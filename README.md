@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://chengzicv.com">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/chengzicv-logo-dark.webp">
-      <img src="assets/chengzicv-logo-light.webp" width="250" alt="橙子简历">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.onlybuiltcounts.cn/chengzicv/brand/chengzicv-horizontal-reversed-1126x353-v1.webp">
+      <img src="https://assets.onlybuiltcounts.cn/chengzicv/brand/chengzicv-horizontal-full-color-512x161-v1.webp" width="250" alt="橙子简历">
     </picture>
   </a>
 </p>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4"><img src="https://github.com/chengzicv/.github/releases/download/readme-media/chengzicv-resume.webp" width="100%" alt="在 WorkBuddy 里使用求职技能，补充经历后同步修改在线简历"></a>
+  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4"><img src="https://assets.onlybuiltcounts.cn/chengzicv/github/career-skills/chengzicv-resume-preview-80ab13d6e4e8.webp" width="100%" alt="在 WorkBuddy 里使用求职技能，补充经历后同步修改在线简历"></a>
 </p>
 
 # ChengziCV Career Skills

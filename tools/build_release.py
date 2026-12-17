@@ -29,6 +29,7 @@ GITHUB_ASSET_NAME = "chengzicv-career-skills.zip"
 GITHUB_URL = "https://github.com/chengzicv/chengzicv-career-skills"
 SKILLHUB_URL = "https://skillhub.cn/skills/user_1f99808e/chengzicv-career-skills"
 SKILLHUB_LOGO = "assets/chengzicv-logo-skillhub.svg"
+README_LOGO_URL = "https://assets.onlybuiltcounts.cn/chengzicv/brand/chengzicv-horizontal-full-color-512x161-v1.webp"
 RUNTIME_ENTRIES = (
     "SKILL.md",
     "agents",
@@ -211,9 +212,12 @@ class ReadmeLogo(HTMLParser):
 def readme_logo_path(readme: str) -> Path:
     logo = ReadmeLogo()
     logo.feed(readme)
-    logo_path = Path(logo.source)
+    # Only the approved public rendition maps to the tracked original.
+    # Package builds remain offline and never download an arbitrary README URL.
+    source = "assets/chengzicv-logo-light.webp" if logo.source == README_LOGO_URL else logo.source
+    logo_path = Path(source)
     if (
-        not logo.source or urlsplit(logo.source).scheme or logo_path.is_absolute()
+        not source or urlsplit(source).scheme or logo_path.is_absolute()
         or ".." in logo_path.parts or not logo_path.parts or logo_path.parts[0] != "assets"
         or not (PACKAGE_ROOT / logo_path).is_file()
     ):

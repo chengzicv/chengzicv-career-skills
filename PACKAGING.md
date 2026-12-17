@@ -42,7 +42,9 @@ SkillHub 优先展示根目录的 `SKILL.md`，不会因补充 `README.md` 而�
 - `SKILL.md`：保留总入口的触发元数据；从本仓库 `README.md` 提取项目介绍、Logo、13 个入口用途和开场示例，生成精简的标准 Markdown 概述。详细方法、客户端说明和隐私边界链接回 GitHub，不维护第二份介绍正文。
 - `WORKFLOW.md`：完整保留总入口原有正文，只把兄弟 Skill 路径转换为包内的 `skills/` 路径。与入口放在同级，保持 onboarding 与 references 的相对路径有效。概述明确要求 AI 处理任务前先完整读取执行流程。
 
-Logo 使用对应版本 Git tag 下的绝对图片地址。`assets/chengzicv-logo-skillhub.svg` 只为 README 原图添加 280px 宽的显示容器，原始 WebP 字节保持不变；修改 README Logo 后运行 `python3 tools/build_release.py --prepare-assets` 并把生成的 SVG 纳入同一次提交，常规构建会拒绝过期资产。概述不输出 HTML `picture` 或 Mermaid 代码。GitHub README 和各子 Skill 的方法不受这一展示适配影响。
+GitHub 首页使用 `assets.onlybuiltcounts.cn/chengzicv/brand/` 已发布的深浅色标志，演示预览放在 `chengzicv/github/career-skills/`。更换浅色标志时同步更新 `README_LOGO_URL`。打包脚本只把这个确切地址映射到本地原图 `assets/chengzicv-logo-light.webp`，构建时不下载外部图片。
+
+SkillHub 继续使用版本标签下的 `assets/chengzicv-logo-skillhub.svg`。它给本地原图添加 280px 宽的显示容器。更换原图时运行 `python3 tools/build_release.py --prepare-assets` 并一同提交生成的 SVG。常规构建会拒绝过期文件。
 
 发布前执行 `python3 -m unittest discover -s tools -p 'test_*.py'`，再构建并运行 `verify_release.py`。验证涵盖 13 个公开入口、执行规则完整保留、全部运行文件内容、包内相对链接以及平台元数据。缺失 README 必需章节或公开入口时构建必须失败，避免静默遗漏。
 

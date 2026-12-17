@@ -112,11 +112,18 @@ class OverviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "public Skill list"):
                 build.render_skillhub_overview("1.2.2")
 
+    def test_readme_cos_logo_maps_to_local_original(self):
+        readme = (build.PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f'src="{build.README_LOGO_URL}"', readme)
+        self.assertEqual(build.readme_logo_path(readme), Path("assets/chengzicv-logo-light.webp"))
+
     def test_logo_cannot_escape_repository_assets(self):
         readme = (build.PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
-        for target in ("../private.png", "https://example.com/logo.png", "/private.png"):
+        for target in ("../private.png", "https://example.com/logo.png", "/private.png",
+                       build.README_LOGO_URL + "?other", build.README_LOGO_URL.replace("/chengzicv/", "/jc/")):
             with self.subTest(target=target):
-                changed = readme.replace('src="assets/chengzicv-logo-light.webp"', f'src="{target}"')
+                changed = readme.replace(f'src="{build.README_LOGO_URL}"', f'src="{target}"')
+                self.assertNotEqual(changed, readme)
                 with patch.object(Path, "read_text", return_value=changed):
                     with self.assertRaisesRegex(ValueError, "repository asset"):
                         build.render_skillhub_overview("1.2.2")
