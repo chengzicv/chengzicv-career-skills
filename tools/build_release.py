@@ -251,25 +251,6 @@ def github_absolute_links(text: str) -> str:
     return re.sub(r"\[([^\]]*)\]\(([^)]+)\)", replace, text)
 
 
-def render_org_profile_readme() -> str:
-    """从仓库唯一 README 生成 chengzicv/.github/profile/README.md，保持多端展示一致。"""
-    readme = (PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
-    readme_logo_path(readme)
-    capabilities = readme_section(readme, README_CAPABILITY_HEADING)
-    actual_skills = re.findall(r"^- `/([a-z0-9-]+)`", capabilities, re.MULTILINE)
-    expected_skills = {name for _, name in PUBLIC_SKILLS}
-    if len(actual_skills) != len(expected_skills) or set(actual_skills) != expected_skills:
-        raise ValueError("README capability table does not match the public Skill list")
-
-    raw_base = "https://raw.githubusercontent.com/chengzicv/chengzicv-career-skills/main"
-    text = re.sub(
-        r'((?:src|srcset)=")(assets/[^"]+)(")',
-        lambda m: f"{m.group(1)}{raw_base}/{m.group(2)}{m.group(3)}",
-        readme,
-    )
-    return github_absolute_links(text)
-
-
 def render_skillhub_overview(version: str) -> str:
     """把 README 正文整份搬到 SkillHub，只做平台必需的适配。
 

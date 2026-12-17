@@ -48,14 +48,13 @@ Logo 使用对应版本 Git tag 下的绝对图片地址。`assets/chengzicv-log
 
 运行 `python3 tools/verify_release.py` 检查版本、公开成员、内部工具隔离、ZIP 结构和危险文件。发布前必须同时通过构建与验证。
 
-## 导出到公开 GitHub 仓库与组织主页
+## 同步公开的求职技能仓库
 
-`https://github.com/chengzicv` 组织首页读取 `chengzicv/.github` 仓库的 `profile/README.md`。为保持仓库主页、组织主页与 SkillHub 概述完全一致，统一从本目录 `README.md` 派生，不单独维护多份文案：
+[橙子简历组织首页](https://github.com/chengzicv) 在 [chengzicv/.github 的 profile/README.md](https://github.com/chengzicv/.github/blob/main/profile/README.md) 独立维护。更新求职技能时，只同步公开套件。旧命令需要去掉 `--org-profile` 及其路径。
 
-```bash
+```sh
 git clone git@github.com:chengzicv/chengzicv-career-skills.git <公开包目录>
-git clone git@github.com:chengzicv/.github.git <组织主页目录>
-python3 <统一Skills仓库>/chengzicv-career-skills/tools/sync_public_repo.py <公开包目录> --org-profile <组织主页目录>
+python3 <统一Skills仓库>/chengzicv-career-skills/tools/sync_public_repo.py <公开包目录>
 ```
 
 `sync_public_repo.py` 只同步公开清单、README、依赖与发版文件，不复制内部 To B Skill、真实候选人材料或统一 Skills 仓库中的其他内容。同步后先查看 `git diff`，再构建和提交。
@@ -74,12 +73,10 @@ git push origin vX.Y.Z
 
 ### 版本号与对用户的编号
 
-有**两个不同轴的号**，不要试图让它们相等，也不要在 README 里写 `v1.4.0` 这种串：
+用户看到的迭代次数和发版工具使用的版本号分别维护。
 
-| 号 | 含义 | 存在哪 | 谁看 |
-| --- | --- | --- | --- |
-| 第 N 版 | 技能迭代次数（简历技能从 v1 迭代到 v14） | README「更新日志」第一条 | 用户 |
-| `1.M.x` | 公开发布次数（SemVer，`VERSION` 与 Git tag 用） | `VERSION` 文件、Git tag、SkillHub 元数据 | 发版机制 |
+- **第 N 版** 记录面向用户的技能迭代次数，取自 README「更新日志」第一条。
+- **`1.M.x`** 用于版本发布，写入 `VERSION`、Git 标签和 SkillHub 元数据。
 
 历史上的 `1.2.2`、`1.3.0`、`1.4.0` 是第 3 次左右的公开发布，和第 12/13/14 次技能迭代只是偶然对齐，不要当成换算关系。
 
