@@ -98,7 +98,7 @@ class OverviewTests(unittest.TestCase):
 
     def test_missing_readme_section_fails_instead_of_silently_omitting_content(self):
         readme = (build.PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
-        changed = readme.replace("## 安装后怎么开始？", "## 已移动的章节")
+        changed = readme.replace("## 快速开始", "## 已移动的章节")
         with patch.object(Path, "read_text", return_value=changed):
             with self.assertRaisesRegex(ValueError, "missing required section"):
                 build.render_skillhub_overview("1.2.2")

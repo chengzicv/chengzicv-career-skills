@@ -67,8 +67,8 @@ INTERNAL_SKILLS = (
     "chengzicv-light-business-intake",
     "chengzicv-role-teardown",
 )
-README_CAPABILITY_HEADING = "Skills 里具体有什么东西？"
-README_START_HEADING = "安装后怎么开始？"
+README_CAPABILITY_HEADING = "技能目录"
+README_START_HEADING = "快速开始"
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 
