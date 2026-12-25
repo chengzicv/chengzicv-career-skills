@@ -14,30 +14,21 @@
 
 <p align="center">
   <a href="https://github.com/chengzicv/chengzicv-career-skills/releases/latest/download/chengzicv-career-skills.zip"><strong>下载技能包</strong></a> ·
-  <a href="https://chengzicv.com">在线改简历</a> ·
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4">看 45 秒演示</a>
-</p>
-
-<p align="center">
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4"><img src="https://assets.onlybuiltcounts.cn/chengzicv/github/career-skills/chengzicv-resume-preview-80ab13d6e4e8.webp" width="100%" alt="看橙子简历在 WorkBuddy 里追问经历、改写简历"></a><br>
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4">▶ 橙小历的运营简历 · 看 7 轮追问前后的变化</a>
+  <a href="https://chengzicv.com">在线改简历</a>
 </p>
 
 # ChengziCV Career Skills
 
-「整理用户反馈」这六个字，怎么写才能让招聘方看出你的价值？
+## 从改简历到面试，六步怎么走？
 
-在 [WorkBuddy 演示](https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4)里，橙子 AI 问橙小历，**「你整理的反馈，后来有用上吗？」**
+1. **看懂筛选标准。** 对比普通公司和中大厂的简历案例，看看目标岗位要求你把项目做到什么程度。
+2. **改出求真版简历。** 发来旧简历、PPT 或作品，按你做过的事改出第一版。附一份 ATS 核对报告，写清岗位关键词匹配了哪些、还缺什么、怎么补。
+3. **准备冲高版简历。** 对照目标岗位的参考案例补经历、做实操。补完再改第二版，附一份面试追问小抄，帮你讲清项目里的难点和个人贡献。
+4. **开始投递。** 改好 BOSS 直聘的在线简历，针对不同岗位写打招呼的话和后续跟进消息。
+5. **练面试，做复盘。** 收到面试邀请就发来岗位描述，先了解公司、行业和岗位，按需准备作品集，再模拟面试。面完带着记录回来，逐题复盘。
+6. **随时聊职业规划。** 不知道选哪个方向，或投了很多份简历都没回音，随时可以停下来聊下一步。
 
-求职者补充细节后，原来那六个字就能写成这样。
-
-> 将 400 多条用户反馈归为 8 类，回访 15 名用户，提出的 3 条建议被产品团队采纳。
-
-这是虚构的教学案例。换成你的经历，数字记不清可以跳过，先说清你做了什么、结果如何。
-
-- **准备投简历**　发来旧简历和岗位要求，先拿到一版基于真实经历的修改稿和 ATS 关键词核对报告。缺什么、怎么补，逐项告诉你。
-- **想冲更好的岗位**　对照同岗位案例，看看还缺哪段实践。补完后再改一版，附上面试官可能追问的问题。
-- **拿到面试邀请**　用刚改好的简历练一场模拟面试。面试结束后，带着记录回来，逐题复盘哪里没讲清楚。
+有材料就从第 2 步开始。还没准备好？安装后发一句「用 /chengzicv 从第 1 步开始」。
 
 ## 安装
 
