@@ -15,21 +15,19 @@
 <p align="center">
   <a href="https://github.com/chengzicv/chengzicv-career-skills/releases/latest/download/chengzicv-career-skills.zip"><strong>下载技能包</strong></a> ·
   <a href="https://chengzicv.com">在线改简历</a> ·
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/chengzicv-demo.webm?v=v2">看官网短片</a>
+  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4">看 45 秒演示</a>
 </p>
 
 <p align="center">
   <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4"><img src="https://assets.onlybuiltcounts.cn/chengzicv/github/career-skills/chengzicv-resume-preview-80ab13d6e4e8.webp" width="100%" alt="看橙子简历在 WorkBuddy 里追问经历、改写简历"></a><br>
-  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4">▶ 看 AI 怎么追问、改简历（WorkBuddy，45 秒）</a>
+  <a href="https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4">▶ 橙小历的运营简历 · 看 7 轮追问前后的变化</a>
 </p>
 
 # ChengziCV Career Skills
 
 「整理用户反馈」这六个字，怎么写才能让招聘方看出你的价值？
 
-在 [WorkBuddy 演示](https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4)里，橙子 AI 问了一个问题。
-
-**「你整理的反馈，后来有用上吗？」**
+在 [WorkBuddy 演示](https://assets.onlybuiltcounts.cn/chengzicv/mcp/c4b9b9864aeb/workbuddy.mp4)里，橙子 AI 问橙小历，**「你整理的反馈，后来有用上吗？」**
 
 求职者补充细节后，原来那六个字就能写成这样。
 
